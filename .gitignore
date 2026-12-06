@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Local runtime sessions, encrypted credentials & caches (NEVER commit!)
+data/
+nju-hub-data/
+.keystore
+sessions.json
+
+# Build outputs
+client/dist/
+dist/
+dist-win/
+*.exe
+
+# Environment & logs
+.env
+.env.*
+*.log
+npm-debug.log*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

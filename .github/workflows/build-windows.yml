@@ -1,0 +1,109 @@
+name: Build Windows Portable
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    tags:
+      - 'v*'
+  pull_request:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+    inputs:
+      include_unpacked_zip:
+        description: 'Also package win-unpacked as a .zip artifact'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-win-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+jobs:
+  build-windows:
+    name: Windows x64 Portable
+    runs-on: windows-latest
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: false
+      ELECTRON_BUILDER_ALLOW_UNRESOLVED_DEPENDENCIES: true
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Cache Electron and electron-builder binaries
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/AppData/Local/electron/Cache
+            ~/AppData/Local/electron-builder/Cache
+          key: electron-win-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            electron-win-
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run syntax check and frontend build
+        run: npm run check
+
+      - name: Build Windows Portable executable
+        run: npx electron-builder --win portable --x64 --publish never
+
+      - name: Audit packaged app.asar for privacy isolation
+        run: npm run audit:asar
+
+      - name: Optionally zip win-unpacked directory
+        if: ${{ inputs.include_unpacked_zip == true }}
+        shell: pwsh
+        run: |
+          $pkg = Get-Content package.json -Raw | ConvertFrom-Json
+          $zipPath = "dist-win/NJU-Assignment-Hub-$($pkg.version)-win-x64-unpacked.zip"
+          Compress-Archive -Path "dist-win/win-unpacked/*" -DestinationPath $zipPath -Force
+          Get-Item $zipPath | Select-Object Name, Length
+
+      - name: Generate SHA256 checksums
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem -Path "dist-win" -File | Where-Object { $_.Extension -in '.exe', '.zip' }
+          if (-not $files) { throw "No built .exe/.zip artifacts found in dist-win!" }
+          $lines = foreach ($f in $files) {
+            $hash = (Get-FileHash -Path $f.FullName -Algorithm SHA256).Hash.ToLower()
+            "$hash  $($f.Name)"
+          }
+          $lines | Set-Content -Path "dist-win/SHA256SUMS.txt" -Encoding utf8
+          Get-Content "dist-win/SHA256SUMS.txt"
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: NJU-Assignment-Hub-Windows-Portable
+          path: |
+            dist-win/*.exe
+            dist-win/*.zip
+            dist-win/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Publish GitHub Release on version tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist-win/*.exe
+            dist-win/*.zip
+            dist-win/SHA256SUMS.txt

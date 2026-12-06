@@ -1,0 +1,91 @@
+{
+  "name": "nju-assignment-hub",
+  "version": "1.0.0",
+  "description": "Unified local web & Windows desktop app for NJU multi-platform assignment, courseware, and C/C++ OJ management",
+  "author": "NJU Assignment Hub Contributors",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "type": "module",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev:server": "node --watch server/index.js",
+    "dev:client": "vite --config client/vite.config.js",
+    "build": "vite build --config client/vite.config.js",
+    "check": "node --check server/index.js && node --check electron/main.js && npm run build",
+    "electron": "electron .",
+    "gen:icon": "node scripts/generate-icon.mjs",
+    "audit:asar": "node scripts/audit-asar.mjs",
+    "build:win": "vite build --config client/vite.config.js && electron-builder --win",
+    "build:win:portable": "vite build --config client/vite.config.js && electron-builder --win portable --x64 --publish never"
+  },
+  "build": {
+    "appId": "cn.edu.nju.assignmenthub",
+    "productName": "NJU Assignment Hub",
+    "directories": {
+      "output": "dist-win"
+    },
+    "files": [
+      "electron/**/*",
+      "server/**/*",
+      "client/dist/**/*",
+      "package.json",
+      "!data/**",
+      "!nju-hub-data/**",
+      "!dist-win/**",
+      "!client/src/**"
+    ],
+    "asar": true,
+    "asarUnpack": [
+      "node_modules/playwright-core/**",
+      "electron/icon.*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "electron/icon.ico"
+    },
+    "portable": {
+      "artifactName": "NJU-Assignment-Hub-${version}-Portable.exe"
+    }
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1",
+    "playwright-core": "^1.50.0"
+  },
+  "devDependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-cpp": "^6.0.3",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/theme-one-dark": "^6.1.3",
+    "@codemirror/view": "^6.44.2",
+    "@vitejs/plugin-react": "^4.3.4",
+    "codemirror": "^6.0.2",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "katex": "^0.19.1",
+    "lucide-react": "^0.469.0",
+    "marked": "^18.4.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vite": "^6.0.7"
+  }
+}
