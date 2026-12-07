@@ -41,20 +41,32 @@ npm run dev:client
 npm run build:win
 ```
 
-## GitHub Actions 自动构建与发布
+## Android 手机版（方案 A · Capacitor 独立 APK）
 
-仓库已内置工作流 [.github/workflows/build-windows.yml](.github/workflows/build-windows.yml)：
+位于 `mobile/` 目录，复用 5 套平台适配器逻辑，精简掉在线 IDE，专为手机端优化：
+- **核心保留**：5 平台作业/测试总览、Markdown + LaTeX 题面、**LMS 多文件上传/草稿/提交/撤回 + AMS 拍照压缩提交 + 学习通作答 + DotOJ 源码/Lab 提交**、精简课件列表（含 LMS 已读标记与附件原生打开）。
+- **双引擎提醒**：
+  - 临期倒计时精准本地通知（截止前 `24h / 6h / 2h`，已提交自动取消，支持夜间免打扰 `23:00–07:30`）。
+  - Android 原生 `WorkManager` 后台定时巡检（15~120 分钟可调），检测新作业与登录过期即时通知，**无需云服务器**，手机连校园网或 VPN 即可直连校内 OJ。
+- **内置原生 WebView 登录**：在 App 内完成南大统一身份认证（自动同步 LMS & AMS）与学习通登录。
 
-- **每次 Push / PR 到 `main` / `master`**：自动在 `windows-latest` 执行语法检查、前端构建、Windows Portable `.exe` 打包、隐私隔离审计（`npm run audit:asar`）与 `SHA256SUMS.txt` 生成，并上传为 Actions Artifact（保留 14 天）。
-- **手动触发**：可在 GitHub Actions 页面点击 **Run workflow** 按需构建（可选附加 `win-unpacked` 压缩包）。
-- **打标签自动发布 GitHub Release**：
-
+本地构建 Android APK：
 ```bash
-git tag v1.0.0
-git push origin v1.0.0
+cd mobile
+npm install
+npm run build:android
+cd android
+./gradlew assembleDebug
+# 产物：mobile/android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-推送 `v*` 标签后，GitHub Actions 会自动创建对应的 Release 并将 `NJU-Assignment-Hub-*-Portable.exe` 与 `SHA256SUMS.txt` 挂载为发布附件。
+## GitHub Actions 自动构建与发布
+
+仓库已内置两条工作流：
+- [.github/workflows/build-windows.yml](.github/workflows/build-windows.yml)：自动构建 Windows Portable `.exe` 并执行隐私审计。
+- [.github/workflows/build-android.yml](.github/workflows/build-android.yml)：自动在 `ubuntu-latest` 构建 Android `.apk`（含 `SHA256SUMS-android.txt`）。
+
+推送 `v*` 标签（如 `git tag v1.0.0 && git push origin v1.0.0`）会自动创建 GitHub Release 并同时挂载 Windows Portable `.exe` 与 Android `.apk`。
 
 ## 仓库目录结构
 

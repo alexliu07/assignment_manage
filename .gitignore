@@ -1,5 +1,6 @@
 # Dependencies
 node_modules/
+mobile/node_modules/
 
 # Local runtime sessions, encrypted credentials & caches (NEVER commit!)
 data/
@@ -9,9 +10,20 @@ sessions.json
 
 # Build outputs
 client/dist/
+mobile/dist/
 dist/
 dist-win/
+dist-android/
 *.exe
+*.apk
+*.aab
+
+# Android Gradle local & build outputs (keep mobile/android/ source tracked!)
+mobile/android/.gradle/
+mobile/android/build/
+mobile/android/app/build/
+mobile/android/local.properties
+mobile/android/app/src/main/assets/public/
 
 # Environment & logs
 .env

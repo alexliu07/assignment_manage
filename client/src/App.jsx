@@ -1,13 +1,44 @@
 import React, { useEffect, useMemo, useState, useCallback } from 'react';
-import { KeyRound, RefreshCw, Inbox, AlertTriangle } from 'lucide-react';
+import { KeyRound, RefreshCw, Inbox, AlertTriangle, Clock, ArrowRight, Sparkles } from 'lucide-react';
 import { api } from './api.js';
 import { Sidebar } from './components/Sidebar.jsx';
 import { HeaderBar } from './components/HeaderBar.jsx';
 import { StatsStrip } from './components/StatsStrip.jsx';
-import { AssignmentCard, formatDateTime } from './components/AssignmentCard.jsx';
+import { AssignmentCard, formatDateTime, getCountdownInfo } from './components/AssignmentCard.jsx';
 import { AssignmentDrawer } from './components/AssignmentDrawer.jsx';
 import { AuthModal } from './components/AuthModal.jsx';
 import { CoursewareView } from './components/CoursewareView.jsx';
+
+function groupAssignmentsForM3(list) {
+  const now = Date.now();
+  const urgent24h = [];
+  const thisWeek = [];
+  const laterPending = [];
+  const completed = [];
+
+  for (const a of list) {
+    if (a.status !== 'pending') {
+      completed.push(a);
+      continue;
+    }
+    const dl = a.deadline ? Date.parse(a.deadline) : Number.MAX_SAFE_INTEGER;
+    const diff = dl - now;
+    if (diff > 0 && diff <= 24 * 3600 * 1000) {
+      urgent24h.push(a);
+    } else if (diff > 0 && diff <= 7 * 24 * 3600 * 1000) {
+      thisWeek.push(a);
+    } else {
+      laterPending.push(a);
+    }
+  }
+
+  const groups = [];
+  if (urgent24h.length) groups.push({ key: 'urgent24h', label: `24 小时内紧急 · ${urgent24h.length}`, urgent: true, items: urgent24h });
+  if (thisWeek.length) groups.push({ key: 'thisWeek', label: `本周待办 · ${thisWeek.length}`, urgent: false, items: thisWeek });
+  if (laterPending.length) groups.push({ key: 'later', label: `更晚截止 · ${laterPending.length}`, urgent: false, items: laterPending });
+  if (completed.length) groups.push({ key: 'completed', label: `已提交 / 已批改 / 已结束 · ${completed.length}`, urgent: false, items: completed });
+  return groups;
+}
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('assignments'); // 'assignments' | 'courseware'
@@ -241,6 +272,27 @@ export default function App() {
     .filter(([, err]) => err?.code === 'AUTH_EXPIRED')
     .map(([id]) => platforms.find((p) => p.id === id)?.name || id);
 
+  const spotlightItem = useMemo(() => {
+    const now = Date.now();
+    const pendingUpcoming = assignments.filter(
+      (a) => a.status === 'pending' && a.deadline && Date.parse(a.deadline) > now
+    );
+    if (!pendingUpcoming.length) return null;
+    pendingUpcoming.sort((a, b) => Date.parse(a.deadline) - Date.parse(b.deadline));
+    return pendingUpcoming[0];
+  }, [assignments]);
+
+  const spotlightCountdown = spotlightItem
+    ? getCountdownInfo(spotlightItem.deadline, spotlightItem.status)
+    : null;
+  const spotlightUnder24h =
+    spotlightItem && Date.parse(spotlightItem.deadline) - Date.now() <= 24 * 3600 * 1000;
+
+  const groupedAssignments = useMemo(
+    () => (sortBy === 'smart' ? groupAssignmentsForM3(filteredAssignments) : null),
+    [filteredAssignments, sortBy]
+  );
+
   return (
     <div className="app-shell">
       <Sidebar
@@ -326,6 +378,35 @@ export default function App() {
             />
           ) : (
             <>
+              {/* M3 Expressive Next-Deadline Spotlight Hero Card */}
+              {spotlightItem && statusFilter === 'all' && platformFilter === 'all' && courseFilter === 'all' && !searchQuery && (
+                <div
+                  className={`m3-desk-spotlight ${spotlightUnder24h ? 'urgent' : ''}`}
+                  onClick={() => setSelectedAssignment(spotlightItem)}
+                >
+                  <div className="m3-desk-spotlight-left">
+                    <div className="m3-desk-spotlight-eyebrow">
+                      <Clock size={14} />
+                      <span>{spotlightUnder24h ? '最紧急 · 24 小时内截止' : '下一项最近截止'}</span>
+                      <span className="m3-desk-spotlight-chip">{spotlightItem.platformShortName}</span>
+                      <span className="m3-desk-spotlight-chip">{spotlightItem.courseName}</span>
+                    </div>
+                    <h2 className="m3-desk-spotlight-title">{spotlightItem.title}</h2>
+                    <div className="m3-desk-spotlight-sub">
+                      截止时间：{formatDateTime(spotlightItem.deadline)}
+                    </div>
+                  </div>
+                  <div className="m3-desk-spotlight-right">
+                    <div className="m3-desk-spotlight-countdown">
+                      {spotlightCountdown?.text || '即将截止'}
+                    </div>
+                    <span className="m3-desk-spotlight-cta">
+                      立即查看 / 提交 <ArrowRight size={14} />
+                    </span>
+                  </div>
+                </div>
+              )}
+
               <StatsStrip assignments={assignments} onSelectStatus={setStatusFilter} />
 
               <div className="list-meta">
@@ -345,7 +426,9 @@ export default function App() {
                 </div>
               ) : filteredAssignments.length === 0 ? (
                 <div className="empty-state">
-                  <Inbox size={36} color="var(--text-muted)" />
+                  <div className="m3-scallop">
+                    <Sparkles size={28} />
+                  </div>
                   <h3>当前筛选条件下没有作业</h3>
                   <p>可以尝试切换左侧状态/课程筛选，或点击右上角“刷新作业”从各平台拉取最新数据。</p>
                   <div style={{ display: 'flex', justifyContent: 'center', gap: 10 }}>
@@ -366,8 +449,25 @@ export default function App() {
                     </button>
                   </div>
                 </div>
+              ) : groupedAssignments ? (
+                groupedAssignments.map((group) => (
+                  <div key={group.key} className="m3-group-block">
+                    <div className={`m3-group-header ${group.urgent ? 'urgent' : ''}`}>
+                      <span>{group.label}</span>
+                    </div>
+                    <div className="m3-seg-group">
+                      {group.items.map((a) => (
+                        <AssignmentCard
+                          key={a.uid}
+                          assignment={a}
+                          onSelect={setSelectedAssignment}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                ))
               ) : (
-                <div className="assignment-list">
+                <div className="m3-seg-group">
                   {filteredAssignments.map((a) => (
                     <AssignmentCard
                       key={a.uid}

@@ -1,0 +1,16 @@
+{
+  "appId": "cn.edu.nju.assignmenthub",
+  "appName": "南大作业助手",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": true,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_notify",
+      "iconColor": "#63065f"
+    }
+  }
+}

@@ -7,7 +7,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ICON_PATH = path.resolve(__dirname, 'icon.png');
 
 function getWindowBackgroundColor() {
-  return nativeTheme.shouldUseDarkColors ? '#0f1117' : '#f6f7fb';
+  return nativeTheme.shouldUseDarkColors ? '#171217' : '#fdf7fc';
 }
 
 // Resolve portable data directory BEFORE importing server modules (so SessionStore picks it up!)

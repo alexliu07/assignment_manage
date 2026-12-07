@@ -1,0 +1,1155 @@
+/* ==========================================================================
+   Google Material 3 Expressive (M3E / Android 16) Design System — Mobile
+   Seed Color: NJU Purple (#63065F) + Android 12+ Material You Dynamic Color
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* M3 Expressive HCT Tonal Palette — Light (Seed: #63065F) */
+  --md-sys-color-primary: #7c1f78;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #ffd6f8;
+  --md-sys-color-on-primary-container: #330031;
+
+  --md-sys-color-secondary: #6c5869;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #f4dbee;
+  --md-sys-color-on-secondary-container: #251624;
+
+  --md-sys-color-tertiary: #825245;
+  --md-sys-color-on-tertiary: #ffffff;
+  --md-sys-color-tertiary-container: #ffdbd1;
+  --md-sys-color-on-tertiary-container: #321208;
+
+  --md-sys-color-error: #ba1a1a;
+  --md-sys-color-on-error: #ffffff;
+  --md-sys-color-error-container: #ffdad6;
+  --md-sys-color-on-error-container: #410002;
+
+  --md-sys-color-surface: #fdf7fc;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #f8f0f6;
+  --md-sys-color-surface-container: #f2e8f1;
+  --md-sys-color-surface-container-high: #ece1eb;
+  --md-sys-color-surface-container-highest: #e6dbe5;
+
+  --md-sys-color-on-surface: #1f1a1f;
+  --md-sys-color-on-surface-variant: #4f434e;
+  --md-sys-color-outline: #80737f;
+  --md-sys-color-outline-variant: #d2c2d0;
+
+  /* Semantic Status Tones (harmonized with M3) */
+  --md-status-success: #146c43;
+  --md-status-success-container: #d1fae5;
+  --md-status-on-success-container: #064e3b;
+  --md-status-info: #0369a1;
+  --md-status-info-container: #e0f2fe;
+
+  /* M3 Expressive Motion (Spring Physics Curves) */
+  --md-spring-spatial: cubic-bezier(0.34, 1.32, 0.64, 1);
+  --md-spring-fast: cubic-bezier(0.28, 1.24, 0.52, 1);
+  --md-ease-effects: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Backward-compatible semantic aliases (automatically inherit Material You Dynamic Color!) */
+  --bg: var(--md-sys-color-surface);
+  --surface: var(--md-sys-color-surface-container-low);
+  --surface-subtle: var(--md-sys-color-surface-container);
+  --border: var(--md-sys-color-outline-variant);
+  --border-strong: var(--md-sys-color-outline);
+  --text: var(--md-sys-color-on-surface);
+  --text-secondary: var(--md-sys-color-on-surface-variant);
+  --text-muted: var(--md-sys-color-outline);
+  --primary: var(--md-sys-color-primary);
+  --primary-btn: var(--md-sys-color-primary);
+  --primary-btn-hover: var(--md-sys-color-primary);
+  --primary-soft: var(--md-sys-color-primary-container);
+  --primary-border: var(--md-sys-color-outline-variant);
+  --danger: var(--md-sys-color-error);
+  --danger-soft: var(--md-sys-color-error-container);
+  --danger-border: var(--md-sys-color-error);
+  --danger-text: var(--md-sys-color-on-error-container);
+  --warning: var(--md-sys-color-tertiary);
+  --warning-soft: var(--md-sys-color-tertiary-container);
+  --warning-border: var(--md-sys-color-tertiary);
+  --warning-text: var(--md-sys-color-on-tertiary-container);
+  --success: var(--md-status-success);
+  --success-soft: var(--md-status-success-container);
+  --success-text: var(--md-status-on-success-container);
+  --info: var(--md-status-info);
+  --info-soft: var(--md-status-info-container);
+  --hw-soft: var(--md-sys-color-secondary-container);
+  --hw-text: var(--md-sys-color-on-secondary-container);
+  --overdue-bg: var(--md-sys-color-surface-container-highest);
+  --overdue-text: var(--md-sys-color-on-surface-variant);
+  --code-bg: var(--md-sys-color-surface-container-high);
+  --code-block-bg: var(--md-sys-color-surface-container);
+  --radius: 20px;
+  --radius-sm: 14px;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-fab: 0 6px 18px rgba(0, 0, 0, 0.16), 0 2px 6px rgba(0, 0, 0, 0.08);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --md-sys-color-primary: #f6b0f0;
+    --md-sys-color-on-primary: #4d004a;
+    --md-sys-color-primary-container: #63065f;
+    --md-sys-color-on-primary-container: #ffd6f8;
+
+    --md-sys-color-secondary: #d7bfd2;
+    --md-sys-color-on-secondary: #3b2b39;
+    --md-sys-color-secondary-container: #534150;
+    --md-sys-color-on-secondary-container: #f4dbee;
+
+    --md-sys-color-tertiary: #f6b8a7;
+    --md-sys-color-on-tertiary: #4c261b;
+    --md-sys-color-tertiary-container: #663b2f;
+    --md-sys-color-on-tertiary-container: #ffdbd1;
+
+    --md-sys-color-error: #ffb4ab;
+    --md-sys-color-on-error: #690005;
+    --md-sys-color-error-container: #93000a;
+    --md-sys-color-on-error-container: #ffdad6;
+
+    --md-sys-color-surface: #171217;
+    --md-sys-color-surface-container-lowest: #110d11;
+    --md-sys-color-surface-container-low: #1f1a1f;
+    --md-sys-color-surface-container: #241e24;
+    --md-sys-color-surface-container-high: #2e282e;
+    --md-sys-color-surface-container-highest: #393339;
+
+    --md-sys-color-on-surface: #eae0e8;
+    --md-sys-color-on-surface-variant: #d2c2d0;
+    --md-sys-color-outline: #9b8d9a;
+    --md-sys-color-outline-variant: #4f434e;
+
+    --md-status-success: #6ee7b7;
+    --md-status-success-container: #123c2b;
+    --md-status-on-success-container: #a7f3d0;
+    --md-status-info: #7dd3fc;
+    --md-status-info-container: #0c354f;
+    --shadow-fab: 0 8px 24px rgba(0, 0, 0, 0.48);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --md-sys-color-primary: #f6b0f0;
+  --md-sys-color-on-primary: #4d004a;
+  --md-sys-color-primary-container: #63065f;
+  --md-sys-color-on-primary-container: #ffd6f8;
+
+  --md-sys-color-secondary: #d7bfd2;
+  --md-sys-color-on-secondary: #3b2b39;
+  --md-sys-color-secondary-container: #534150;
+  --md-sys-color-on-secondary-container: #f4dbee;
+
+  --md-sys-color-tertiary: #f6b8a7;
+  --md-sys-color-on-tertiary: #4c261b;
+  --md-sys-color-tertiary-container: #663b2f;
+  --md-sys-color-on-tertiary-container: #ffdbd1;
+
+  --md-sys-color-error: #ffb4ab;
+  --md-sys-color-on-error: #690005;
+  --md-sys-color-error-container: #93000a;
+  --md-sys-color-on-error-container: #ffdad6;
+
+  --md-sys-color-surface: #171217;
+  --md-sys-color-surface-container-lowest: #110d11;
+  --md-sys-color-surface-container-low: #1f1a1f;
+  --md-sys-color-surface-container: #241e24;
+  --md-sys-color-surface-container-high: #2e282e;
+  --md-sys-color-surface-container-highest: #393339;
+
+  --md-sys-color-on-surface: #eae0e8;
+  --md-sys-color-on-surface-variant: #d2c2d0;
+  --md-sys-color-outline: #9b8d9a;
+  --md-sys-color-outline-variant: #4f434e;
+
+  --md-status-success: #6ee7b7;
+  --md-status-success-container: #123c2b;
+  --md-status-on-success-container: #a7f3d0;
+  --md-status-info: #7dd3fc;
+  --md-status-info-container: #0c354f;
+  --shadow-fab: 0 8px 24px rgba(0, 0, 0, 0.48);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  font-family: "Roboto", "Google Sans Text", -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+/* ==========================================================================
+   M3 Expressive App Shell & Editorial Top Bar
+   ========================================================================== */
+
+.m-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: var(--md-sys-color-surface);
+  position: relative;
+}
+
+.m-topbar {
+  padding: calc(12px + var(--safe-top)) 16px 10px;
+  background: var(--md-sys-color-surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.m-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.m-brand-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 14px;
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 16px;
+  flex-shrink: 0;
+  transition: border-radius 0.32s var(--md-spring-spatial);
+}
+
+.m-brand-title {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--md-sys-color-on-surface);
+}
+
+.m-brand-sub {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--md-sys-color-on-surface-variant);
+  margin-top: 2px;
+}
+
+.m-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.m-scroll {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 6px 16px 96px;
+}
+
+/* M3 Expressive Navigation Bar */
+.m-bottom-nav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--md-sys-color-surface-container);
+  padding: 10px 8px calc(10px + var(--safe-bottom));
+  flex-shrink: 0;
+}
+
+.m-nav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: none;
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 0;
+  position: relative;
+  cursor: pointer;
+}
+
+.m-nav-pill {
+  width: 64px;
+  height: 32px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: background 0.25s var(--md-ease-effects), transform 0.36s var(--md-spring-spatial);
+}
+
+.m-nav-btn.active {
+  color: var(--md-sys-color-on-surface);
+  font-weight: 700;
+}
+
+.m-nav-btn.active .m-nav-pill {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  transform: scale(1.04);
+}
+
+.m-nav-badge {
+  position: absolute;
+  top: -2px;
+  right: 8px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--md-sys-color-error);
+  color: var(--md-sys-color-on-error);
+  font-size: 10px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* M3 Expressive Extended FAB */
+.m3-fab {
+  position: fixed;
+  right: 16px;
+  bottom: calc(84px + var(--safe-bottom));
+  z-index: 40;
+  height: 54px;
+  padding: 0 20px;
+  border-radius: 18px;
+  border: none;
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  box-shadow: var(--shadow-fab);
+  cursor: pointer;
+  transition: transform 0.34s var(--md-spring-spatial), border-radius 0.28s var(--md-spring-spatial);
+}
+
+.m3-fab:active:not(:disabled) {
+  transform: scale(0.93);
+  border-radius: 26px;
+}
+
+.m3-fab:disabled {
+  opacity: 0.7;
+}
+
+/* ==========================================================================
+   M3 Expressive Buttons (Pill Shape + Morph on Press)
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: none;
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.28s var(--md-spring-fast), border-radius 0.24s var(--md-spring-fast), background 0.18s;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.96);
+  border-radius: 12px;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+}
+
+.btn-primary {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+.btn-tonal {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.btn-danger {
+  background: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+}
+
+.btn-sm {
+  height: 34px;
+  padding: 0 13px;
+  font-size: 12.5px;
+}
+
+.btn-icon {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   M3 Expressive Spotlight Hero Card (Next Urgent Deadline)
+   ========================================================================== */
+
+.m3-spotlight {
+  border-radius: 28px;
+  padding: 18px 18px 16px;
+  margin-bottom: 14px;
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.34s var(--md-spring-spatial);
+}
+
+.m3-spotlight:active {
+  transform: scale(0.98);
+}
+
+.m3-spotlight.urgent {
+  background: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+}
+
+.m3-spotlight-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  opacity: 0.85;
+  margin-bottom: 8px;
+}
+
+.m3-spotlight-countdown {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.m3-spotlight-title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 0 0 12px;
+}
+
+.m3-spotlight-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.m3-spotlight-meta {
+  min-width: 0;
+  flex: 1;
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.88;
+  line-height: 1.35;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.m3-spotlight-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  font-size: 12.5px;
+  font-weight: 700;
+  border: none;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.m3-spotlight.urgent .m3-spotlight-cta {
+  background: var(--md-sys-color-error);
+  color: var(--md-sys-color-on-error);
+}
+
+/* ==========================================================================
+   M3 Expressive Search Pill, Morphing Chips & Connected Button Groups
+   ========================================================================== */
+
+.m-search {
+  position: relative;
+  margin-bottom: 11px;
+}
+
+.m-search svg {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.m-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 999px;
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  font-size: 14px;
+  outline: none;
+  transition: box-shadow 0.2s, background 0.2s;
+}
+
+.m-search .m-input {
+  padding-left: 42px;
+}
+
+.m-input:focus {
+  box-shadow: 0 0 0 2px var(--md-sys-color-primary);
+  background: var(--md-sys-color-surface-container-lowest);
+}
+
+.m-select {
+  height: 38px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 999px;
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.m-textarea {
+  width: 100%;
+  min-height: 96px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--md-sys-color-outline-variant);
+  border-radius: 18px;
+  background: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-on-surface);
+  font-size: 13.5px;
+  outline: none;
+  resize: vertical;
+}
+
+.m-textarea:focus {
+  border-color: var(--md-sys-color-primary);
+}
+
+/* Shape-Morphing Filter Chips */
+.m-chip-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 0 8px;
+  margin-bottom: 6px;
+  scrollbar-width: none;
+}
+
+.m-chip-row::-webkit-scrollbar {
+  display: none;
+}
+
+.m-chip {
+  flex-shrink: 0;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  background: var(--md-sys-color-surface-container-low);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 12.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition:
+    border-radius 0.34s var(--md-spring-spatial),
+    background 0.2s var(--md-ease-effects),
+    transform 0.28s var(--md-spring-fast);
+}
+
+.m-chip:active {
+  transform: scale(0.95);
+}
+
+/* Signature M3E Shape Morph: Pill -> Squircle when selected! */
+.m-chip.active {
+  border-radius: 12px;
+  border-color: transparent;
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  font-weight: 700;
+}
+
+/* M3 Expressive Connected Segmented Button Group */
+.m3-connected-group {
+  display: flex;
+  gap: 3px;
+  width: 100%;
+}
+
+.m3-connected-btn {
+  flex: 1;
+  height: 40px;
+  border: none;
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: border-radius 0.32s var(--md-spring-spatial), background 0.2s, transform 0.24s var(--md-spring-fast);
+}
+
+.m3-connected-btn:first-child {
+  border-radius: 999px 6px 6px 999px;
+}
+
+.m3-connected-btn:last-child {
+  border-radius: 6px 999px 999px 6px;
+}
+
+.m3-connected-btn.active {
+  border-radius: 999px;
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+/* ==========================================================================
+   M3 Expressive Stats & Android 16 Segmented Grouped Lists
+   ========================================================================== */
+
+.m-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.m-stat {
+  background: var(--md-sys-color-surface-container-low);
+  border-radius: 20px;
+  padding: 12px 6px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.28s var(--md-spring-fast), background 0.2s;
+}
+
+.m-stat:active {
+  transform: scale(0.95);
+  background: var(--md-sys-color-surface-container-high);
+}
+
+.m-stat-val {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.m-stat-lbl {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface-variant);
+  margin-top: 3px;
+}
+
+/* Group Section Header */
+.m3-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 6px 7px;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--md-sys-color-primary);
+}
+
+.m3-group-header.urgent {
+  color: var(--md-sys-color-error);
+}
+
+/* Android 16 Segmented List Container */
+.m3-seg-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 14px;
+}
+
+.m-card {
+  background: var(--md-sys-color-surface-container-low);
+  border-radius: 20px;
+  padding: 14px 15px;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.26s var(--md-spring-fast), background 0.18s;
+}
+
+.m-card:active {
+  transform: scale(0.985);
+  background: var(--md-sys-color-surface-container-high);
+}
+
+/* Segmented Group Corner Geometry */
+.m3-seg-group > .m-card,
+.m3-seg-group > .m3-seg-item {
+  border-radius: 6px;
+}
+
+.m3-seg-group > .m-card:first-child,
+.m3-seg-group > .m3-seg-item:first-child {
+  border-top-left-radius: 22px;
+  border-top-right-radius: 22px;
+}
+
+.m3-seg-group > .m-card:last-child,
+.m3-seg-group > .m3-seg-item:last-child {
+  border-bottom-left-radius: 22px;
+  border-bottom-right-radius: 22px;
+}
+
+.m3-seg-group > .m-card:only-child,
+.m3-seg-group > .m3-seg-item:only-child {
+  border-radius: 22px;
+}
+
+.m-card.urgent-border {
+  background: color-mix(in srgb, var(--md-sys-color-error-container) 34%, var(--md-sys-color-surface-container-low));
+}
+
+.m-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 7px;
+}
+
+.platform-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: #fff;
+}
+
+.course-pill {
+  font-size: 11px;
+  color: var(--md-sys-color-on-surface-variant);
+  background: var(--md-sys-color-surface-container-high);
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+  max-width: 175px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.status-pill.pending { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
+.status-pill.urgent { background: var(--md-sys-color-error-container); color: var(--md-sys-color-on-error-container); }
+.status-pill.submitted { background: var(--md-status-info-container); color: var(--md-status-info); }
+.status-pill.graded { background: var(--md-status-success-container); color: var(--md-status-on-success-container); }
+.status-pill.overdue { background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface-variant); }
+
+.m-card-title {
+  margin: 0 0 7px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--md-sys-color-on-surface);
+}
+
+.m-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.m-meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.countdown-urgent { color: var(--md-sys-color-error); font-weight: 800; }
+.countdown-soon { color: var(--md-sys-color-tertiary); font-weight: 700; }
+.countdown-ok { color: var(--md-status-success); font-weight: 700; }
+.countdown-past { color: var(--md-sys-color-outline); }
+
+/* M3 Expressive Native-Style Switch */
+.m3-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 52px;
+  height: 32px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.m3-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.m3-switch-track {
+  width: 52px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--md-sys-color-surface-container-highest);
+  border: 2px solid var(--md-sys-color-outline);
+  position: relative;
+  transition: background 0.25s var(--md-ease-effects), border-color 0.25s;
+}
+
+.m3-switch-thumb {
+  position: absolute;
+  top: 50%;
+  left: 6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--md-sys-color-outline);
+  transform: translateY(-50%);
+  transition:
+    left 0.34s var(--md-spring-spatial),
+    width 0.28s var(--md-spring-spatial),
+    height 0.28s var(--md-spring-spatial),
+    background 0.2s;
+}
+
+.m3-switch input:checked + .m3-switch-track {
+  background: var(--md-sys-color-primary);
+  border-color: var(--md-sys-color-primary);
+}
+
+.m3-switch input:checked + .m3-switch-track .m3-switch-thumb {
+  left: 22px;
+  width: 24px;
+  height: 24px;
+  background: var(--md-sys-color-on-primary);
+}
+
+/* Segmented Preference Item */
+.m3-seg-item {
+  background: var(--md-sys-color-surface-container-low);
+  padding: 14px 15px;
+}
+
+.m-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Banner & Celebration Empty State */
+.m-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.m-banner.warning {
+  background: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+}
+
+.m-banner.info {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.m-empty {
+  background: var(--md-sys-color-surface-container-low);
+  border-radius: 28px;
+  padding: 38px 22px;
+  text-align: center;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.m3-scallop {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 12px;
+  border-radius: 24px;
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(6deg);
+}
+
+.m-empty h3 {
+  margin: 8px 0 6px;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--md-sys-color-on-surface);
+}
+
+.m-empty p {
+  margin: 0 auto 16px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   Full-Screen M3 Expressive Sheet (Detail & Upload)
+   ========================================================================== */
+
+.m-sheet-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--md-sys-color-surface);
+  display: flex;
+  flex-direction: column;
+  animation: sheetRise 0.32s var(--md-spring-spatial);
+}
+
+@keyframes sheetRise {
+  from { transform: translateY(28px); opacity: 0.7; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.m-sheet-header {
+  padding: calc(10px + var(--safe-top)) 14px 10px;
+  background: var(--md-sys-color-surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.m-sheet-title {
+  font-size: 16px;
+  font-weight: 800;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.m-sheet-body {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 6px 14px calc(32px + var(--safe-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.m-section {
+  background: var(--md-sys-color-surface-container-low);
+  border-radius: 22px;
+  padding: 15px 16px;
+}
+
+.m-section-title {
+  margin: 0 0 11px;
+  font-size: 14px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--md-sys-color-on-surface);
+}
+
+.m-row-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--md-sys-color-surface-container);
+  border-radius: 14px;
+  font-size: 13px;
+}
+
+.m-dropzone {
+  border: 2px dashed var(--md-sys-color-outline);
+  border-radius: 20px;
+  padding: 18px 14px;
+  text-align: center;
+  background: var(--md-sys-color-surface-container);
+  cursor: pointer;
+}
+
+.m-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Rich HTML & Markdown */
+.rich-html, .md-body {
+  font-size: 14px;
+  line-height: 1.72;
+  color: var(--md-sys-color-on-surface);
+  overflow-x: auto;
+  word-break: break-word;
+}
+
+.rich-html img, .md-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.md-body p { margin: 0 0 9px; }
+.md-body p:last-child { margin-bottom: 0; }
+.md-body code {
+  font-family: Consolas, Monaco, monospace;
+  font-size: 12px;
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-primary);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.md-body pre, .m-pre {
+  margin: 6px 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--md-sys-color-surface-container);
+  font-family: Consolas, Monaco, monospace;
+  font-size: 12px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.md-body pre code {
+  background: transparent;
+  color: var(--md-sys-color-on-surface);
+  padding: 0;
+}
+
+.md-math-block {
+  margin: 8px 0;
+  overflow-x: auto;
+  text-align: center;
+}
+
+/* M3 Snackbar Toast */
+.m-toast {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: calc(82px + var(--safe-bottom));
+  z-index: 120;
+  padding: 13px 16px;
+  border-radius: 16px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--md-sys-color-surface);
+  background: var(--md-sys-color-on-surface);
+  text-align: center;
+  box-shadow: var(--shadow-fab);
+  animation: sheetRise 0.28s var(--md-spring-spatial);
+}
+
+.m-toast.success { background: #146c43; color: #fff; }
+.m-toast.error { background: var(--md-sys-color-error); color: var(--md-sys-color-on-error); }
